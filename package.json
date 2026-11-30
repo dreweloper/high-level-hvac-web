@@ -20,25 +20,25 @@
     "check": "pnpm format:check && pnpm lint:check && pnpm typecheck"
   },
   "dependencies": {
-    "astro": "^7.4.11"
+    "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-astro": "^3.2.1",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-astro": "^3.2.2",
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.14.0",
-    "postcss-html": "^2.0.0",
+    "postcss-html": "^2.0.1",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "stylelint": "^17.16.0",
     "stylelint-config-html": "^2.0.0",
-    "stylelint-config-recess-order": "^7.10.0",
+    "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2"
+    "typescript-eslint": "^8.74.0"
   }
 }
