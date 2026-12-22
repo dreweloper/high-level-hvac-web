@@ -1,0 +1,3 @@
+# Keep *.workers.dev URLs out of search results. The real domain is not affected.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
