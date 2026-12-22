@@ -3,16 +3,20 @@ import '@/styles/global.css';
 
 import { Font } from 'astro:assets';
 
-// Placeholder that shows the base styles in both themes. Replaced by the Home page (#15).
-const themes = ['light', 'dark'] as const;
+import ThemeHead from '@/components/ThemeHead.astro';
+import ThemeToggle from '@/components/ThemeToggle.astro';
+
+// Placeholder that shows the base styles in the page theme and in each fixed theme. Replaced by the Home page (#15).
+const themes = [undefined, 'light', 'dark'] as const;
 ---
 
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>High Level HVAC</title>
+    <ThemeHead />
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-manrope" preload />
   </head>
@@ -20,13 +24,14 @@ const themes = ['light', 'dark'] as const;
     <main>
       <div class="wrap intro">
         <h1>High Level HVAC</h1>
+        <ThemeToggle />
       </div>
       {themes.map((theme) => (
         <section data-theme={theme}>
           <div class="wrap sample">
             <p class="kicker">Heating and cooling</p>
             <h2>Comfort for every season</h2>
-            <p class="lead">Base styles in the {theme} theme.</p>
+            <p class="lead">Base styles in the {theme ?? 'page'} theme.</p>
             <div class="actions">
               <button class="btn btn-primary" type="button">
                 Primary
@@ -50,6 +55,10 @@ const themes = ['light', 'dark'] as const;
 
 <style>
   .intro {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
     padding-top: var(--space-8);
   }
 

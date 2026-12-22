@@ -28,6 +28,7 @@
   --red-300: #f1998e;
   --red-700: #b42318;
   --yellow-500: #e3a93b;
+  --yellow-700: #b7791f;
 
   /* Typography (--font-inter and --font-manrope come from astro.config.mjs) */
   --font-body: var(--font-inter);
@@ -67,63 +68,42 @@
   /* Layout */
   --container: 75rem;
   --container-narrow: 57.5rem;
-}
 
-/*
- * Themes. Set data-theme on <html> for the whole page, or on a section to keep it
- * in one theme. Both themes must define the same tokens.
- */
-:root,
-[data-theme='light'] {
-  color-scheme: light;
+  /*
+   * Themes. The page follows the system preference.
+   * light-dark(<light>, <dark>) picks a value according to color-scheme.
+   */
+  color-scheme: light dark;
 
-  --color-bg: var(--gray-50);
-  --color-surface: var(--gray-0);
-  --color-surface-subtle: var(--gray-100);
-  --color-text: var(--ink-700);
-  --color-text-muted: var(--gray-700);
-  --color-border: var(--gray-200);
+  --color-bg: light-dark(var(--gray-50), var(--ink-900));
+  --color-surface: light-dark(var(--gray-0), var(--ink-700));
+  --color-surface-subtle: light-dark(var(--gray-100), var(--ink-600));
+  --color-text: light-dark(var(--ink-700), var(--gray-0));
+  --color-text-muted: light-dark(var(--gray-700), var(--gray-300));
+  --color-border: light-dark(var(--gray-200), var(--ink-600));
   --color-border-strong: var(--gray-500);
-  --color-link: var(--brand-600);
-  --color-focus: var(--brand-500);
+  --color-link: light-dark(var(--brand-600), var(--brand-300));
+  --color-focus: light-dark(var(--brand-500), var(--brand-300));
 
   --color-action: var(--brand-600);
   --color-action-hover: var(--brand-700);
   --color-on-action: var(--gray-0);
-  --color-action-soft: var(--brand-100);
-  --color-action-soft-hover: var(--brand-200);
-  --color-on-action-soft: var(--brand-700);
+  --color-action-soft: light-dark(var(--brand-100), var(--ink-600));
+  --color-action-soft-hover: light-dark(var(--brand-200), var(--brand-700));
+  --color-on-action-soft: light-dark(var(--brand-700), var(--gray-0));
 
-  --color-error: var(--red-700);
-  --color-rating: var(--yellow-500);
+  --color-error: light-dark(var(--red-700), var(--red-300));
+  --color-rating: light-dark(var(--yellow-700), var(--yellow-500));
 
-  --shadow-sm: 0 1px 2px rgb(20 36 48 / 8%);
-  --shadow-lg: 0 20px 44px rgb(20 36 48 / 8%);
+  --shadow-sm: 0 1px 2px light-dark(rgb(20 36 48 / 8%), rgb(0 0 0 / 30%));
+  --shadow-lg: 0 20px 44px light-dark(rgb(20 36 48 / 8%), rgb(0 0 0 / 30%));
+}
+
+/* On <html> it chooses the theme of the page; on a section, only of that section. */
+[data-theme='light'] {
+  color-scheme: light;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-
-  --color-bg: var(--ink-900);
-  --color-surface: var(--ink-700);
-  --color-surface-subtle: var(--ink-600);
-  --color-text: var(--gray-0);
-  --color-text-muted: var(--gray-300);
-  --color-border: var(--ink-600);
-  --color-border-strong: var(--gray-500);
-  --color-link: var(--brand-300);
-  --color-focus: var(--brand-300);
-
-  --color-action: var(--brand-600);
-  --color-action-hover: var(--brand-700);
-  --color-on-action: var(--gray-0);
-  --color-action-soft: var(--ink-600);
-  --color-action-soft-hover: var(--brand-700);
-  --color-on-action-soft: var(--gray-0);
-
-  --color-error: var(--red-300);
-  --color-rating: var(--yellow-500);
-
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
-  --shadow-lg: 0 20px 44px rgb(0 0 0 / 30%);
 }
