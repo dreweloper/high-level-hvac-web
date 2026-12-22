@@ -1,6 +1,2 @@
-minimumReleaseAgeExclude:
-  - '@astrojs/internal-helpers@0.13.2'
-  - '@astrojs/markdown-satteri@0.4.9'
-  - '@astrojs/runtime@0.1.1'
-  - '@astrojs/vite-plugin-astro@0.1.2'
-  - astro@7.4.11
+# Refuse versions published less than 1 day ago (setting this explicitly makes it strict).
+minimumReleaseAge: 1440
