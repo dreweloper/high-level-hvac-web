@@ -1,0 +1,43 @@
+---
+/** Main actions, always at the bottom of the screen on phones. Last element of <body>. */
+import Icon from '@/components/Icon.astro';
+import { business, routes } from '@/data/site';
+---
+
+<aside class="bar" aria-label="Quick contact">
+  <a class="btn btn-soft" href={business.phone.href}>
+    <Icon name="phone" />
+    Call Us
+  </a>
+  <a class="btn btn-primary" href={routes.contact}>
+    Free Estimate
+  </a>
+</aside>
+
+<style>
+  /* Sticky, not fixed: it takes its own space, so it never covers the end of the footer. */
+  .bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    min-height: var(--mobile-bar-height);
+    padding: var(--space-2) var(--space-4);
+    padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .btn {
+    flex: 1;
+    padding-inline: var(--space-3);
+  }
+
+  @media (width >= 40rem) {
+    .bar {
+      display: none;
+    }
+  }
+</style>

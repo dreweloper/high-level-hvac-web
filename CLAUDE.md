@@ -24,6 +24,7 @@ Marketing site for an HVAC company in South Carolina (USA). Bilingual EN/ES, lig
 - `src/pages/` — routes. Import from `src/` with the `@/*` alias.
 - `src/layouts/` — page shells. Every page uses `BaseLayout` (head tags, header, footer, skip link).
 - `src/components/` — Astro components.
+- `src/lib/` — pure helper functions, with unit tests.
 - `src/data/site.ts` — business details, internal URLs and navigation links. Never hardcode them in pages or components.
 - `src/assets/` — images processed by Astro.
 - `src/styles/` — global CSS, loaded through `global.css`: tokens, reset, typography, buttons, motion.
@@ -58,6 +59,7 @@ Add new top-level folders here when an issue introduces them.
 - **i18n:** English at `/`, Spanish at `/es/` (Astro's built-in i18n, `prefixDefaultLocale: false`). Every page and UI string exists in both languages.
 - **Styles:** `tokens.css` has two layers: the palette (`--brand-*`, `--ink-*`…), used only in that file, and the semantic tokens (`--color-bg`, `--color-text`…), used everywhere else. Never write literal colors in components; Stylelint rejects them.
 - **Component styles:** each `.astro` file keeps its own styles in a scoped `<style>` block. `src/styles/` is only for global styles. If a `<style>` block gets too long, split the component.
+- **Breakpoints:** `40rem` (phones below it) and `64rem` (desktop navigation from there up), written as `@media (width >= 40rem)`.
 - **Themes:** the page follows the system preference until the visitor uses `ThemeToggle`, which saves the choice and sets `data-theme="light"` / `"dark"` on `<html>`. The same attribute on a section keeps that section in one theme. Tokens that change with the theme use `light-dark(<light>, <dark>)`; images with one file per theme use `display: var(--show-light)` / `var(--show-dark)`. `ThemeHead` goes in `<head>` and repeats the values of `--color-bg` for `theme-color`: keep them in step.
 - **Fonts:** Inter (body) and Manrope (headings), configured in `astro.config.mjs` with Astro's fonts API and served from our own domain.
 - **Tests:** Vitest, in `__tests__/` at the root, mirroring the path of the code they test: `src/i18n/utils.ts` → `__tests__/src/i18n/utils.test.ts`. Unit-test pure logic (i18n helpers, form validation, build scripts), not markup.

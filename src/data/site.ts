@@ -38,6 +38,8 @@ export const mainNav: NavLink[] = [
   { label: 'About', href: routes.about }
 ];
 
+export const mobileNav: NavLink[] = [...mainNav, { label: 'Contact', href: routes.contact }];
+
 export const companyLinks: NavLink[] = [
   { label: 'About', href: routes.about },
   { label: 'Financing', href: routes.financing },

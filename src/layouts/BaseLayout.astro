@@ -6,6 +6,7 @@ import { Font } from 'astro:assets';
 
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
+import MobileBar from '@/components/MobileBar.astro';
 import ThemeHead from '@/components/ThemeHead.astro';
 import { business } from '@/data/site';
 
@@ -28,7 +29,7 @@ const canonical = new URL(Astro.url.pathname, site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -48,6 +49,7 @@ const canonical = new URL(Astro.url.pathname, site);
       <slot />
     </main>
     <Footer />
+    <MobileBar />
   </body>
 </html>
 

@@ -69,6 +69,7 @@
   --container: 75rem;
   --container-narrow: 57.5rem;
   --header-height: 4rem;
+  --mobile-bar-height: 4.25rem;
 
   /*
    * Themes. The page follows the system preference.
