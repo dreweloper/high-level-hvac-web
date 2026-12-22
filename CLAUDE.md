@@ -9,19 +9,21 @@ Marketing site for an HVAC company in South Carolina (USA). Bilingual EN/ES, lig
 
 ## Commands
 
-| Command                                 | What it does                                        |
-| --------------------------------------- | --------------------------------------------------- |
-| `pnpm dev`                              | Dev server                                          |
-| `pnpm build` / `pnpm preview`           | Production build into `dist/` / serve it locally    |
-| `pnpm check`                            | `format:check` → `lint:check` → `typecheck`         |
-| `pnpm format:check` / `pnpm format:fix` | Prettier                                            |
-| `pnpm lint:check` / `pnpm lint:fix`     | ESLint + Stylelint                                  |
-| `pnpm typecheck`                        | `astro check` (TypeScript and `.astro` diagnostics) |
+| Command                                 | What it does                                         |
+| --------------------------------------- | ---------------------------------------------------- |
+| `pnpm dev`                              | Dev server                                           |
+| `pnpm build` / `pnpm preview`           | Production build into `dist/` / serve it locally     |
+| `pnpm check`                            | `format:check` → `lint:check` → `typecheck` → `test` |
+| `pnpm format:check` / `pnpm format:fix` | Prettier                                             |
+| `pnpm lint:check` / `pnpm lint:fix`     | ESLint + Stylelint                                   |
+| `pnpm typecheck`                        | `astro check` (TypeScript and `.astro` diagnostics)  |
+| `pnpm test` / `pnpm test:watch`         | Vitest, single run / watch mode                      |
 
 ## Structure
 
 - `src/pages/` — routes. Import from `src/` with the `@/*` alias.
 - `public/` — files served as they are; `_headers` sets Cloudflare response headers.
+- `__tests__/` — unit tests, mirroring the project tree.
 - `astro.config.mjs`, `wrangler.jsonc` — site and Worker config. Every URL ends with a slash; the two files must agree on that.
 - `.claude/skills/` — workflow skills.
 
@@ -50,6 +52,7 @@ Add new top-level folders here when an issue introduces them.
 
 - **i18n:** English at `/`, Spanish at `/es/` (Astro's built-in i18n, `prefixDefaultLocale: false`). Every page and UI string exists in both languages.
 - **Styles:** components use semantic tokens (`--color-bg`, `--color-text`…), never literal colors, so both themes work.
+- **Tests:** Vitest, in `__tests__/` at the root, mirroring the path of the code they test: `src/i18n/utils.ts` → `__tests__/src/i18n/utils.test.ts`. Unit-test pure logic (i18n helpers, form validation, build scripts), not markup.
 
 ## Tooling conventions
 
