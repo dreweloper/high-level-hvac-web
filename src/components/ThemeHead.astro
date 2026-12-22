@@ -8,6 +8,12 @@
 const themeColors = { light: '#fafaf9', dark: '#0c171f' };
 ---
 
+{/*
+ * The site has its own dark theme. Without this tag, Dark Reader (also the website dark
+ * mode of Firefox for iOS) repaints the page and ThemeToggle seems not to work.
+ */}
+<meta name="darkreader-lock" />
+
 {Object.entries(themeColors).map(([theme, color]) => (
   <meta
     name="theme-color"
