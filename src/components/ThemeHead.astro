@@ -1,0 +1,39 @@
+---
+/**
+ * Goes in <head>. Applies the saved theme before the first paint and keeps the browser
+ * UI color (theme-color) in step with it. Without a saved theme, the system decides.
+ */
+
+// Same values as --color-bg in tokens.css: meta tags cannot read CSS variables.
+const themeColors = { light: '#fafaf9', dark: '#0c171f' };
+---
+
+{Object.entries(themeColors).map(([theme, color]) => (
+  <meta
+    name="theme-color"
+    content={color}
+    media={`(prefers-color-scheme: ${theme})`}
+    data-theme-color={theme}
+  />
+))}
+
+<script is:inline>
+  (() => {
+    const apply = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      document.querySelectorAll('[data-theme-color]').forEach((meta) => {
+        meta.media = meta.dataset.themeColor === theme ? 'all' : 'not all';
+      });
+    };
+
+    // Sent by ThemeToggle
+    document.addEventListener('themechange', (event) => apply(event.detail));
+
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') apply(saved);
+    } catch {
+      // Storage is blocked: follow the system.
+    }
+  })();
+</script>
