@@ -1,14 +1,67 @@
 ---
+import '@/styles/global.css';
+
+import { Font } from 'astro:assets';
+
+// Placeholder that shows the base styles in both themes. Replaced by the Home page (#15).
+const themes = ['light', 'dark'] as const;
 ---
 
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>High Level HVAC</title>
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-manrope" preload />
   </head>
   <body>
-    <h1>High Level HVAC</h1>
+    <main>
+      <div class="wrap intro">
+        <h1>High Level HVAC</h1>
+      </div>
+      {themes.map((theme) => (
+        <section data-theme={theme}>
+          <div class="wrap sample">
+            <p class="kicker">Heating and cooling</p>
+            <h2>Comfort for every season</h2>
+            <p class="lead">Base styles in the {theme} theme.</p>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">
+                Primary
+              </button>
+              <button class="btn btn-outline" type="button">
+                Outline
+              </button>
+              <button class="btn btn-soft" type="button">
+                Soft
+              </button>
+              <a class="link" href="/">
+                Link
+              </a>
+            </div>
+          </div>
+        </section>
+      ))}
+    </main>
   </body>
 </html>
+
+<style>
+  .intro {
+    padding-top: var(--space-8);
+  }
+
+  .sample {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-8);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+</style>
