@@ -2,6 +2,38 @@
 
 Marketing site built with Astro and deployed on Cloudflare Workers (static assets).
 
+## Getting started
+
+Requires Node 24 (pinned in `.nvmrc`) and [pnpm](https://pnpm.io/installation).
+
+```bash
+nvm use
+pnpm install
+pnpm dev
+```
+
+The site runs at `http://localhost:4321`.
+
+No environment variables are needed yet.
+
+## Scripts
+
+| Script                             | What it does                                        |
+| ---------------------------------- | --------------------------------------------------- |
+| `pnpm dev`                         | Start the dev server                                |
+| `pnpm build`                       | Build the site into `dist/`                         |
+| `pnpm preview`                     | Serve the production build locally                  |
+| `pnpm check`                       | Run the format, lint and type checks                |
+| `pnpm format:check` / `format:fix` | Prettier                                            |
+| `pnpm lint:check` / `lint:fix`     | ESLint and Stylelint                                |
+| `pnpm typecheck`                   | `astro check` (TypeScript and `.astro` diagnostics) |
+
+## Contributing
+
+Work starts from a GitHub issue: one issue, one branch (`<type>/<issue>-<slug>`), one PR. Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org).
+
+`main` is protected: changes go through a PR, CI must pass on an up-to-date branch, and PRs are squash-merged.
+
 ## Deployment
 
 Workers Builds is connected to this repository and deploys on every push:
