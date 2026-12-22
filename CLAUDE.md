@@ -1,26 +1,55 @@
 # High Level HVAC — website
 
-Marketing site for an HVAC company in South Carolina (USA). Astro, bilingual EN/ES, light/dark themes, deployed on Cloudflare.
+Marketing site for an HVAC company in South Carolina (USA). Bilingual EN/ES, light/dark themes.
 
-> Minimal version. Stack, structure and commands get filled in as issues land (see issue #5).
+## Stack
+
+- **Astro**, static output, TypeScript strict. Node 24, pnpm.
+- **Cloudflare Workers** (static assets). Workers Builds deploys `main` to production and every other branch to a preview URL. See `README.md`.
+
+## Commands
+
+| Command                                 | What it does                                        |
+| --------------------------------------- | --------------------------------------------------- |
+| `pnpm dev`                              | Dev server                                          |
+| `pnpm build` / `pnpm preview`           | Production build into `dist/` / serve it locally    |
+| `pnpm check`                            | `format:check` → `lint:check` → `typecheck`         |
+| `pnpm format:check` / `pnpm format:fix` | Prettier                                            |
+| `pnpm lint:check` / `pnpm lint:fix`     | ESLint + Stylelint                                  |
+| `pnpm typecheck`                        | `astro check` (TypeScript and `.astro` diagnostics) |
+
+## Structure
+
+- `src/pages/` — routes. Import from `src/` with the `@/*` alias.
+- `public/` — files served as they are; `_headers` sets Cloudflare response headers.
+- `astro.config.mjs`, `wrangler.jsonc` — site and Worker config. Every URL ends with a slash; the two files must agree on that.
+- `.claude/skills/` — workflow skills.
+
+Add new top-level folders here when an issue introduces them.
 
 ## Language
 
 - Everything in the repo is in **English**: code, comments, docs, commit messages, PR titles and bodies, new issues.
-- Existing issues are in Spanish; leave them as they are.
+- Existing issues are in Spanish: leave them as they are and write comments on them in Spanish.
 - Talk to the user in **Spanish**.
 
 ## Workflow
 
 - Source of truth: GitHub issues + project board #5. One issue = one branch = one PR.
 - Skills: `/start-issue <n>` → implement → `/verify` → `/ship` (opens the PR prefilled in the browser; the user creates it) → user reviews preview and squash-merges → `/finish-issue`. `/new-issue` adds work.
-- Branches: `<type>/<issue>-<slug>` off `main`. Never commit or push to `main` directly. Never merge PRs — the user does.
+- Only the user can launch these skills. Always say explicitly when everything is ready for the next one.
+- Branches: short-lived, `<type>/<issue>-<slug>` off `main`. Never commit or push to `main` directly. Never merge PRs — the user does.
+- `main` is protected by a ruleset with no bypass: PR required, squash merge only, the CI job `checks` must pass on a branch that is up to date with `main`, no force pushes or deletion.
 - **No AI attribution anywhere**: no `Co-Authored-By` trailers, "Generated with…" lines or any mention of Claude/AI in commits, PRs, issues, code or docs.
 - Never commit without first proposing the message, the files and the exact commands, then waiting for approval (`/ship` does this).
 - Commits and PR titles: Conventional Commits (`feat`, `fix`, `chore`, `ci`, `docs`, `content`, `refactor`).
 - PRs are minimal: use `.github/pull_request_template.md` and end with `Closes #<n>`.
-- Edit **one file at a time**: after changing a file, show the change and wait for the user's approval before touching the next one.
-- Quality scripts come in check/fix pairs: `typecheck`, `lint:check` / `lint:fix` (ESLint + Stylelint), `format:check` / `format:fix`, plus `check` (format → lint → typecheck) and `build`.
+- Edit **one file at a time**: the write-permission prompt is the approval. Write one file per step, in order, and once it is approved go straight to the next without stopping to explain. Never queue several writes before they are approved. Summarize at the end.
+
+## Code conventions
+
+- **i18n:** English at `/`, Spanish at `/es/` (Astro's built-in i18n, `prefixDefaultLocale: false`). Every page and UI string exists in both languages.
+- **Styles:** components use semantic tokens (`--color-bg`, `--color-text`…), never literal colors, so both themes work.
 
 ## Tooling conventions
 
