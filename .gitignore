@@ -7,6 +7,9 @@ dist/
 # Astro generated types
 .astro/
 
+# Wrangler local state
+.wrangler/
+
 # Environment variables
 .env
 .env.*

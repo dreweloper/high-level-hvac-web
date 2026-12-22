@@ -1,2 +1,7 @@
 # Refuse versions published less than 1 day ago (setting this explicitly makes it strict).
 minimumReleaseAge: 1440
+
+# Install scripts wrangler works without.
+allowBuilds:
+  esbuild: false
+  workerd: false
