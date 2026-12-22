@@ -13,13 +13,21 @@ html {
 /* Keep the focused element clear of MobileBar */
 @media (width < 40rem) {
   html {
-    scroll-padding-bottom: calc(var(--mobile-bar-height) + var(--space-4));
+    scroll-padding-bottom: calc(
+      var(--mobile-bar-height) + var(--mobile-bar-offset) + var(--space-4)
+    );
   }
 }
 
-/* The page does not scroll behind the mobile menu */
-html:has(:popover-open) {
-  overflow: hidden;
+/* The page does not scroll, show or take the focus behind the mobile menu */
+@media (width < 64rem) {
+  html:has(:popover-open) {
+    overflow: hidden;
+  }
+
+  html:has(:popover-open) body > :not(header, aside) {
+    visibility: hidden;
+  }
 }
 
 body {

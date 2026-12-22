@@ -1,5 +1,8 @@
 ---
-/** Menu button and menu for narrow screens. The menu opens below the header. */
+/**
+ * Menu button and menu for narrow screens. The menu opens below the header.
+ * reset.css hides the rest of the page while it is open, except MobileBar.
+ */
 import { mobileNav } from '@/data/site';
 import { ariaCurrent } from '@/lib/aria-current';
 
@@ -41,13 +44,6 @@ const { pathname } = Astro.url;
   const menu = document.getElementById('mobile-menu');
 
   if (button && menu) {
-    // The header and MobileBar stay in use. The rest of the page is behind the menu.
-    const behind = document.querySelectorAll<HTMLElement>('body > :not(header, aside)');
-
-    menu.addEventListener('beforetoggle', (event) => {
-      behind.forEach((element) => (element.inert = event.newState === 'open'));
-    });
-
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !menu.matches(':popover-open')) return;
       menu.hidePopover();
@@ -103,7 +99,7 @@ const { pathname } = Astro.url;
   .menu {
     position: fixed;
     inset: calc(var(--header-height) + 1px) 0
-      calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px));
+      calc(var(--mobile-bar-height) + var(--mobile-bar-offset));
     width: auto;
     height: auto;
     padding-block: var(--space-4);
