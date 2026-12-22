@@ -1,0 +1,34 @@
+---
+/** Logo linked to the home page. It follows the theme of the section it is in. */
+import { Image } from 'astro:assets';
+
+import logoDark from '@/assets/brand/logo-dark.png';
+import logoLight from '@/assets/brand/logo-light.png';
+import { business, routes } from '@/data/site';
+---
+
+<a class="logo" href={routes.home} aria-label={`${business.name} home`}>
+  {/* Lazy, so the browser only downloads the visible one. */}
+  <Image class="image light" src={logoLight} alt="" loading="lazy" />
+  <Image class="image dark" src={logoDark} alt="" loading="lazy" />
+</a>
+
+<style>
+  .logo {
+    display: inline-block;
+    flex: none;
+  }
+
+  .image {
+    width: auto;
+    height: var(--logo-height, 2.75rem);
+  }
+
+  .light {
+    display: var(--show-light);
+  }
+
+  .dark {
+    display: var(--show-dark);
+  }
+</style>

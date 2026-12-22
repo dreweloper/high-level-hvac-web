@@ -1,0 +1,131 @@
+---
+import Icon from '@/components/Icon.astro';
+import Logo from '@/components/Logo.astro';
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { business, mainNav, routes } from '@/data/site';
+
+const { pathname } = Astro.url;
+
+/** "page" on the linked page itself, "true" on the pages below it. */
+const current = (href: string) => {
+  if (pathname === href) return 'page';
+  return pathname.startsWith(href) ? 'true' : undefined;
+};
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <Logo />
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {mainNav.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={current(href)}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="phone" href={business.phone.href}>
+        <Icon name="phone" />
+        {business.phone.label}
+      </a>
+      <a class="btn btn-primary estimate" href={routes.contact}>
+        Get a Free Estimate
+      </a>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: color-mix(in srgb, var(--color-bg) 90%, transparent);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(18px);
+  }
+
+  .bar {
+    display: flex;
+    gap: var(--space-5);
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-height);
+  }
+
+  /* The mobile menu is part of #9. Until then, the footer has the links. */
+  .nav {
+    display: none;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: var(--space-5);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .nav a {
+    display: block;
+    padding-block: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .nav a:hover,
+  .nav a[aria-current] {
+    color: var(--color-text);
+  }
+
+  .nav a[aria-current] {
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .phone {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .phone:hover {
+    color: var(--color-link);
+  }
+
+  .estimate {
+    display: none;
+    min-height: 2.5rem;
+    padding-inline: var(--space-4);
+    white-space: nowrap;
+  }
+
+  @media (width >= 40rem) {
+    .estimate {
+      display: inline-flex;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .nav {
+      display: block;
+    }
+  }
+</style>
