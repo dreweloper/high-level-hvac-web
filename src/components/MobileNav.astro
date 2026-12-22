@@ -1,0 +1,190 @@
+---
+/**
+ * Menu button and menu for narrow screens. The menu opens below the header.
+ * reset.css hides the rest of the page while it is open, except MobileBar.
+ */
+import { mobileNav } from '@/data/site';
+import { ariaCurrent } from '@/lib/aria-current';
+
+const { pathname } = Astro.url;
+---
+
+<div class="mobile-nav">
+  {/* popovertarget opens and closes the menu without JavaScript, and exposes its state. */}
+  <button class="toggle" type="button" aria-label="Menu" popovertarget="mobile-menu">
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path class="line-top" d="M4 8h16"></path>
+      <path class="line-bottom" d="M4 16h16"></path>
+    </svg>
+  </button>
+  <nav class="menu" id="mobile-menu" popover="manual" aria-label="Mobile">
+    <ul>
+      {mobileNav.map(({ label, href }, index) => (
+        <li style={`--index: ${index}`}>
+          <a href={href} aria-current={ariaCurrent(pathname, href)}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.mobile-nav .toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  if (button && menu) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.matches(':popover-open')) return;
+      menu.hidePopover();
+      button.focus();
+    });
+
+    // Going back to this page must not show the menu open.
+    window.addEventListener('pagehide', () => menu.hidePopover());
+
+    // The desktop navigation takes over. Same width as in the styles.
+    matchMedia('(width >= 64rem)').addEventListener('change', () => menu.hidePopover());
+  }
+</script>
+
+<style>
+  .mobile-nav {
+    --menu-duration: 250ms;
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: var(--color-text);
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .toggle:hover {
+    background-color: var(--color-surface-subtle);
+  }
+
+  /* The two lines turn into a cross */
+  .toggle path {
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: transform var(--menu-duration) var(--ease-out);
+  }
+
+  .toggle:has(+ :popover-open) .line-top {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .toggle:has(+ :popover-open) .line-bottom {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  /* From the bottom edge of the header (with its border) to MobileBar */
+  .menu {
+    position: fixed;
+    inset: calc(var(--header-height) + 1px) 0
+      calc(var(--mobile-bar-height) + var(--mobile-bar-offset));
+    width: auto;
+    height: auto;
+    padding-block: var(--space-4);
+    padding-inline: max(
+      clamp(1.125rem, 4vw, 1.5rem),
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 0;
+    opacity: 0;
+    transition:
+      opacity var(--menu-duration),
+      display var(--menu-duration) allow-discrete,
+      overlay var(--menu-duration) allow-discrete;
+  }
+
+  /* Covers the page first, so the links do not mix with its text */
+  .menu:popover-open {
+    opacity: 1;
+    transition-duration: 100ms;
+  }
+
+  /* The links come in one after another, so the menu is seen to open on any background. */
+  li {
+    opacity: 0;
+    transform: translateY(-1rem);
+    transition:
+      opacity var(--menu-duration),
+      transform var(--menu-duration) var(--ease-out);
+  }
+
+  .menu:popover-open li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(80ms + var(--index) * 40ms);
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+    }
+
+    .menu:popover-open li {
+      opacity: 0;
+      transform: translateY(-1rem);
+    }
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding-block: var(--space-3);
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  a:hover,
+  a[aria-current] {
+    color: var(--color-link);
+  }
+
+  /* There is no MobileBar from this width up */
+  @media (width >= 40rem) {
+    .menu {
+      bottom: 0;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .mobile-nav {
+      display: none;
+    }
+  }
+</style>

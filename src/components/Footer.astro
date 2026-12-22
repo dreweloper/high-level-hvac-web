@@ -177,6 +177,13 @@ const columns = [
     border-top: 1px solid var(--color-border);
   }
 
+  /* Room for MobileBar */
+  @media (width < 40rem) {
+    .footer {
+      padding-bottom: calc(var(--mobile-bar-height) + var(--mobile-bar-offset) + var(--space-6));
+    }
+  }
+
   @media (width >= 64rem) {
     .grid {
       grid-template-columns: 1.6fr repeat(4, 1fr);

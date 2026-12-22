@@ -1,16 +1,12 @@
 ---
 import Icon from '@/components/Icon.astro';
 import Logo from '@/components/Logo.astro';
+import MobileNav from '@/components/MobileNav.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import { business, mainNav, routes } from '@/data/site';
+import { ariaCurrent } from '@/lib/aria-current';
 
 const { pathname } = Astro.url;
-
-/** "page" on the linked page itself, "true" on the pages below it. */
-const current = (href: string) => {
-  if (pathname === href) return 'page';
-  return pathname.startsWith(href) ? 'true' : undefined;
-};
 ---
 
 <header class="header">
@@ -20,7 +16,7 @@ const current = (href: string) => {
       <ul>
         {mainNav.map(({ label, href }) => (
           <li>
-            <a href={href} aria-current={current(href)}>
+            <a href={href} aria-current={ariaCurrent(pathname, href)}>
               {label}
             </a>
           </li>
@@ -36,6 +32,7 @@ const current = (href: string) => {
         Get a Free Estimate
       </a>
       <ThemeToggle />
+      <MobileNav />
     </div>
   </div>
 </header>
@@ -58,7 +55,7 @@ const current = (href: string) => {
     min-height: var(--header-height);
   }
 
-  /* The mobile menu is part of #9. Until then, the footer has the links. */
+  /* On narrow screens, MobileNav has the links. */
   .nav {
     display: none;
   }
@@ -95,8 +92,9 @@ const current = (href: string) => {
     align-items: center;
   }
 
+  /* On phones, MobileBar has the phone and the estimate button. */
   .phone {
-    display: inline-flex;
+    display: none;
     gap: var(--space-2);
     align-items: center;
     min-height: 2.75rem;
@@ -118,6 +116,7 @@ const current = (href: string) => {
   }
 
   @media (width >= 40rem) {
+    .phone,
     .estimate {
       display: inline-flex;
     }

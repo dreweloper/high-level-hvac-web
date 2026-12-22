@@ -69,6 +69,8 @@
   --container: 75rem;
   --container-narrow: 57.5rem;
   --header-height: 4rem;
+  --mobile-bar-height: 4.25rem;
+  --mobile-bar-offset: max(var(--space-3), env(safe-area-inset-bottom, 0px));
 
   /*
    * Themes. The page follows the system preference.

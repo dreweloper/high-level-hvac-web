@@ -1,0 +1,49 @@
+---
+/** Main actions, floating at the bottom of the screen on phones. Goes right after Footer. */
+import Icon from '@/components/Icon.astro';
+import { business, routes } from '@/data/site';
+---
+
+<aside class="bar" aria-label="Quick contact">
+  <a class="btn btn-soft" href={business.phone.href}>
+    <Icon name="phone" />
+    Call Us
+  </a>
+  <a class="btn btn-primary" href={routes.contact}>
+    Free Estimate
+  </a>
+</aside>
+
+<style>
+  /*
+   * A floating capsule, because some browsers show the page below it, behind their own
+   * toolbar. It sits over the bottom padding of the footer at the end of the page.
+   */
+  .bar {
+    position: sticky;
+    bottom: var(--mobile-bar-offset);
+    z-index: 10;
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    height: var(--mobile-bar-height);
+    padding: var(--space-2);
+    margin: calc(-1 * (var(--mobile-bar-height) + var(--mobile-bar-offset))) var(--space-3)
+      var(--mobile-bar-offset);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn {
+    flex: 1;
+    padding-inline: var(--space-3);
+  }
+
+  @media (width >= 40rem) {
+    .bar {
+      display: none;
+    }
+  }
+</style>
