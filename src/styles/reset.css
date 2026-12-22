@@ -17,8 +17,8 @@ html {
   }
 }
 
-/* The page does not scroll behind a modal dialog */
-html:has(dialog:modal) {
+/* The page does not scroll behind the mobile menu */
+html:has(:popover-open) {
   overflow: hidden;
 }
 
