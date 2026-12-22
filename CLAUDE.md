@@ -22,6 +22,7 @@ Marketing site for an HVAC company in South Carolina (USA). Bilingual EN/ES, lig
 ## Structure
 
 - `src/pages/` — routes. Import from `src/` with the `@/*` alias.
+- `src/styles/` — global CSS, loaded through `global.css`: tokens, reset, typography, buttons, motion.
 - `public/` — files served as they are; `_headers` sets Cloudflare response headers.
 - `__tests__/` — unit tests, mirroring the project tree.
 - `astro.config.mjs`, `wrangler.jsonc` — site and Worker config. Every URL ends with a slash; the two files must agree on that.
@@ -51,7 +52,10 @@ Add new top-level folders here when an issue introduces them.
 ## Code conventions
 
 - **i18n:** English at `/`, Spanish at `/es/` (Astro's built-in i18n, `prefixDefaultLocale: false`). Every page and UI string exists in both languages.
-- **Styles:** components use semantic tokens (`--color-bg`, `--color-text`…), never literal colors, so both themes work.
+- **Styles:** `tokens.css` has two layers: the palette (`--brand-*`, `--ink-*`…), used only in that file, and the semantic tokens (`--color-bg`, `--color-text`…), used everywhere else. Never write literal colors in components; Stylelint rejects them.
+- **Component styles:** each `.astro` file keeps its own styles in a scoped `<style>` block. `src/styles/` is only for global styles. If a `<style>` block gets too long, split the component.
+- **Themes:** `data-theme="light"` / `"dark"` on `<html>` sets the page theme. The same attribute on a section keeps that section in one theme. Both themes define the same `--color-*` and `--shadow-*` tokens.
+- **Fonts:** Inter (body) and Manrope (headings), configured in `astro.config.mjs` with Astro's fonts API and served from our own domain.
 - **Tests:** Vitest, in `__tests__/` at the root, mirroring the path of the code they test: `src/i18n/utils.ts` → `__tests__/src/i18n/utils.test.ts`. Unit-test pure logic (i18n helpers, form validation, build scripts), not markup.
 
 ## Tooling conventions

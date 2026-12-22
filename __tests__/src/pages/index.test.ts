@@ -8,5 +8,5 @@ test('renders the page heading', async () => {
   const container = await AstroContainer.create();
   const html = await container.renderToString(Index);
 
-  expect(html).toContain('<h1>High Level HVAC</h1>');
+  expect(html).toMatch(/<h1[^>]*>High Level HVAC<\/h1>/);
 });
