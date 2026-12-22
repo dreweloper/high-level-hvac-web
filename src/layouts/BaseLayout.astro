@@ -1,0 +1,80 @@
+---
+/** Shell of every page. Use the "head" slot for extra SEO tags. */
+import '@/styles/global.css';
+
+import { Font } from 'astro:assets';
+
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import ThemeHead from '@/components/ThemeHead.astro';
+import { business } from '@/data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Social sharing image: absolute URL or path from the site root. */
+  image?: string;
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
+}
+
+const { title, description = business.description, image, noindex = false } = Astro.props;
+
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {image && <meta property="og:image" content={new URL(image, site)} />}
+    <ThemeHead />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-manrope" preload />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="btn btn-primary skip-link" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  /* Focused by the skip link, not a control */
+  main:focus {
+    outline: none;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 20;
+  }
+
+  .skip-link:not(:focus) {
+    transform: translateY(-200%);
+  }
+</style>

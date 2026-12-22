@@ -68,12 +68,17 @@
   /* Layout */
   --container: 75rem;
   --container-narrow: 57.5rem;
+  --header-height: 4rem;
 
   /*
    * Themes. The page follows the system preference.
    * light-dark(<light>, <dark>) picks a value according to color-scheme.
    */
   color-scheme: light dark;
+
+  /* For images with one file per theme: display: var(--show-light) / var(--show-dark) */
+  --show-light: block;
+  --show-dark: none;
 
   --color-bg: light-dark(var(--gray-50), var(--ink-900));
   --color-surface: light-dark(var(--gray-0), var(--ink-700));
@@ -99,11 +104,24 @@
   --shadow-lg: 0 20px 44px light-dark(rgb(20 36 48 / 8%), rgb(0 0 0 / 30%));
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --show-light: none;
+    --show-dark: block;
+  }
+}
+
 /* On <html> it chooses the theme of the page; on a section, only of that section. */
 [data-theme='light'] {
+  --show-light: block;
+  --show-dark: none;
+
   color-scheme: light;
 }
 
 [data-theme='dark'] {
+  --show-light: none;
+  --show-dark: block;
+
   color-scheme: dark;
 }

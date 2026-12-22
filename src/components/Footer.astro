@@ -1,0 +1,189 @@
+---
+import Icon from '@/components/Icon.astro';
+import Logo from '@/components/Logo.astro';
+import {
+  business,
+  categoryLinks,
+  cityLinks,
+  companyLinks,
+  legalLinks,
+  routes,
+  socialLinks
+} from '@/data/site';
+
+const { locality, region } = business.address;
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Services',
+    links: [...categoryLinks, { label: 'All services', href: routes.services }]
+  },
+  { title: 'Service Area', links: [...cityLinks, { label: 'All areas', href: routes.areas }] },
+  { title: 'Company', links: companyLinks },
+  { title: 'Legal', links: legalLinks }
+];
+---
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="grid">
+      <div class="about">
+        <Logo />
+        <p>
+          Locally owned heating and cooling in {locality}, {region}, serving homes across the
+          Greater Greenville area.
+        </p>
+        <a class="phone" href={business.phone.href}>
+          <Icon name="phone" />
+          {business.phone.label}
+        </a>
+        <ul class="hours">
+          {business.hours.map(({ days, time }) => (
+            <li>
+              {days} · {time}
+            </li>
+          ))}
+        </ul>
+        <ul class="social">
+          {socialLinks.map(({ network, icon, label, href }) => (
+            <li>
+              <a href={href} aria-label={`${label} on ${network}`}>
+                <Icon name={icon} />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {columns.map(({ title, links }) => (
+        <nav aria-label={title}>
+          <h2>{title}</h2>
+          <ul>
+            {links.map(({ label, href }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="bottom">
+      <p>
+        © {year} {business.name}. All rights reserved.
+      </p>
+      <p>Financing available on new installations, subject to credit approval.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    --logo-height: 3.625rem;
+
+    padding-block: var(--space-8) var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+
+    /* Separates it from the page when the page is dark too */
+    border-top: 1px solid var(--color-border);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+
+  .about {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: var(--space-4);
+    justify-items: start;
+    max-width: 22rem;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  a:hover {
+    color: var(--color-text);
+  }
+
+  .phone {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .social a {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+    font-weight: 600;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+  }
+
+  .social a:hover {
+    border-color: var(--color-text);
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    justify-content: space-between;
+    padding-top: var(--space-5);
+    margin-top: var(--space-7);
+    font-size: var(--text-xs);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (width >= 64rem) {
+    .grid {
+      grid-template-columns: 1.6fr repeat(4, 1fr);
+    }
+
+    .about {
+      grid-column: auto;
+    }
+  }
+</style>
