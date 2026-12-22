@@ -17,7 +17,9 @@
     "lint:fix": "eslint . --fix && stylelint \"src/**/*.{css,astro}\" --fix",
     "format:check": "prettier . --check",
     "format:fix": "prettier . --write",
-    "check": "pnpm format:check && pnpm lint:check && pnpm typecheck"
+    "check": "pnpm format:check && pnpm lint:check && pnpm typecheck && pnpm test",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "astro": "^7.4.14"
@@ -40,6 +42,7 @@
     "stylelint-config-standard": "^40.0.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
     "wrangler": "^4.176.0"
   }
 }

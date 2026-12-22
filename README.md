@@ -18,15 +18,17 @@ No environment variables are needed yet.
 
 ## Scripts
 
-| Script                             | What it does                                        |
-| ---------------------------------- | --------------------------------------------------- |
-| `pnpm dev`                         | Start the dev server                                |
-| `pnpm build`                       | Build the site into `dist/`                         |
-| `pnpm preview`                     | Serve the production build locally                  |
-| `pnpm check`                       | Run the format, lint and type checks                |
-| `pnpm format:check` / `format:fix` | Prettier                                            |
-| `pnpm lint:check` / `lint:fix`     | ESLint and Stylelint                                |
-| `pnpm typecheck`                   | `astro check` (TypeScript and `.astro` diagnostics) |
+| Script                             | What it does                                         |
+| ---------------------------------- | ---------------------------------------------------- |
+| `pnpm dev`                         | Start the dev server                                 |
+| `pnpm build`                       | Build the site into `dist/`                          |
+| `pnpm preview`                     | Serve the production build locally                   |
+| `pnpm check`                       | Run the format, lint and type checks, then the tests |
+| `pnpm format:check` / `format:fix` | Prettier                                             |
+| `pnpm lint:check` / `lint:fix`     | ESLint and Stylelint                                 |
+| `pnpm typecheck`                   | `astro check` (TypeScript and `.astro` diagnostics)  |
+| `pnpm test`                        | Run the unit tests once (Vitest)                     |
+| `pnpm test:watch`                  | Run the unit tests in watch mode                     |
 
 ## Contributing
 
